@@ -18,4 +18,10 @@ There are four discrete 12V RGB LED strips along each side of the square, connec
 
 ## Weight Sensors
 
-There are four weight sensors per square, one at each corner.  Each sensor contains a pair of matched resistors (about 800 ohms each) one of which is variable in response to weight.  These are combined into a wheatstone bridge configuration to measure the effect of the weight applied
+There are four weight sensors per square, one at each corner.  Each sensor contains a pair of matched resistors (about 800 ohms each) one of which is variable in response to weight.  These are combined into a wheatstone bridge configuration to measure the effect of the weight applied.
+
+## Controller
+
+Each square has a small PCB to which the weight sensors and LEDs connect.  It consists of an ATTiny861 microcontroller which is responsible communication with the dance floor controller, setting the LEDs appropriately and returning weight values.  The LEDs are controlled via 3 PWM channels on the ATTiny861, which drive three MOSFET transistors.  The weight values are read via a differential analog to digital converter.
+
+## Cables
