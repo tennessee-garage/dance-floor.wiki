@@ -1,6 +1,6 @@
 ## Overview
 
-The dance floor is controlled by a Beagle Bone Black board.
+The dance floor is controlled by a [Beagle Bone Black](https://beagleboard.org/black-wireless) board.
 
 ## Communications
 
