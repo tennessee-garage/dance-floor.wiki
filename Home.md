@@ -7,8 +7,8 @@ The squares are arranged in 8 rows of 8 and each square measures 15" by 15".  In
 # Components
 
 * [Square construction](https://github.com/garthwebb/dance-floor/wiki/Square-construction) - What components make up a square
-* Square hardware - How are the components connected and controlled
+* [Square hardware](https://github.com/garthwebb/dance-floor/wiki/Square-hardware) - How are the components connected and controlled
 * Communication protocol - How does the floor controller communicate with the floor
-* Communication hardware - What components go into the communication system
+* [Communication hardware](https://github.com/garthwebb/dance-floor/wiki/Communication-hardware) - What components go into the communication system
 * [Floor controller](https://github.com/garthwebb/dance-floor/wiki/Floor-Controller) - What is the controller and how it works
 * [Power](https://github.com/garthwebb/dance-floor/wiki/Power) - How is the floor powered
