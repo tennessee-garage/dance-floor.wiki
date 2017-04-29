@@ -27,11 +27,3 @@ Each square has a small PCB to which the weight sensors and LEDs connect.  It co
 ## Main Controller
 
 The dance floor is controlled by a Beagle Bone Black board connected to the floor via two SPI interfaces (one for sending data, one for reading data).  The SPI logic levels are converted to RS-422 over cat5 to the dance floor then back to normal TTL logic levels.
-
-## Cables
-
-A three conductor set of 18 AWG wire runs through each row of 8 squares and connects to two trunks of 12 AWG wire for power transmission of 5V and 12V.  A second set of 5 conductor 26 AWG wire daisy chains to each square to carry data to and from each square to the main controller.
-
-## Power
-
-The dance floor is powered by one 5V/40A power supply and two 12V/40A power supplies.  The expected peak power draw from the 12V lights will be around 64-70A.  Peak power from the 5V electronics is expected to be below 20A.
