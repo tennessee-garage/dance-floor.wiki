@@ -23,7 +23,3 @@ There are four weight sensors per square, one at each corner.  Each sensor conta
 ## Square Controller
 
 Each square has a small PCB to which the weight sensors and LEDs connect.  It consists of an ATTiny861 microcontroller which is responsible communication with the dance floor controller, setting the LEDs appropriately and returning weight values.  The LEDs are controlled via 3 PWM channels on the ATTiny861, which drive three MOSFET transistors.  The weight values are read via a differential analog to digital converter.
-
-## Main Controller
-
-The dance floor is controlled by a Beagle Bone Black board connected to the floor via two SPI interfaces (one for sending data, one for reading data).  The SPI logic levels are converted to RS-422 over cat5 to the dance floor then back to normal TTL logic levels.
