@@ -27,6 +27,8 @@ Note that PiskelApp allows the user to change the framerate.  Currently the floo
 
 # Layers
 
+## Weight Based
+
 The event loop described in the overview calls a single [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) at a time to generate the floor LED values, and requires that processor to do something with the weight data.  Some processor authors might be interested in creating a cool pattern, but don't have any particular idea about how things should change when a person is stepping on a square.
 
 Rather than have every processor writer implement some default weight handling, (or not implement anything at all) we could have an independent weight handling layer that ran after `generate_frame()` is called.  It would take the weight values and LED values and alter the LED values just generated dependent on the weights.  Some ideas:
@@ -36,3 +38,13 @@ Rather than have every processor writer implement some default weight handling, 
 * Create a ripple effect centered on the square just stepped on.
 
 Any effect should try to work to alter an existing squares LED values rather than replace them.
+
+## Sound Based
+
+Another type of layer that would be interesting is something that gets input from the current audio (the Raspberry Pi has USB and WiFi) and effects the floor based on the beat of volume of the music.  This could also be a dedicated pattern as well
+
+# Controller
+
+Currently, the controller is just the loop above.  24 times every second it asks for another frame from a [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor).  As more and more processors are added, it would be nice to be able to have some way to switch between them.  Some kind of controller class would be useful to manage the different processors and effects.  It would control which processor was running and for how long.
+
+The controller would probably also be responsible for handling layers described above.  Aside from deciding what layer to use and when, its possible that some processor would not want a particular layer.  For example, if a processor did something interesting with weight values, it wouldn't want a weight handling layer to be applied to it.
