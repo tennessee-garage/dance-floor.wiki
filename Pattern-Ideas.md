@@ -1,5 +1,13 @@
 # Overview
 
+**TOC**
+* Patterns
+** Animations
+* Layers
+** Weight Based
+** Sound Based
+* Controller
+
 The dance floor code is a framework that separates sending and receiving data from the floor hardware from the code that generates the LED data.  The loop looks roughly like:
 ```python
 while True:
@@ -47,4 +55,4 @@ Another type of layer that would be interesting is something that gets input fro
 
 Currently, the controller is just the loop above.  24 times every second it asks for another frame from a [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor).  As more and more processors are added, it would be nice to be able to have some way to switch between them.  Some kind of controller class would be useful to manage the different processors and effects.  It would control which processor was running and for how long.
 
-The controller would probably also be responsible for handling layers described above.  Aside from deciding what layer to use and when, its possible that some processor would not want a particular layer.  For example, if a processor did something interesting with weight values, it wouldn't want a weight handling layer to be applied to it.
+The controller would probably also be responsible for handling layers described above.  Aside from deciding what layer to use and when, its possible that some processor would not want a particular layer.  For example, if a processor did something interesting with weight values, it wouldn't want a [weight handling layer](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#weight-based) to be applied to it.
