@@ -1,12 +1,12 @@
 # Overview
 
 **TOC**
-* Patterns
-** Animations
-* Layers
-** Weight Based
-** Sound Based
-* Controller
+* [Patterns](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#patterns)
+  * [Animations](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#animations)
+* [Layers](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#layers)
+  * [Weight Based](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#weight-based)
+  * [Sound Based](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#sound-based)
+* [Controller](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#controller)
 
 The dance floor code is a framework that separates sending and receiving data from the floor hardware from the code that generates the LED data.  The loop looks roughly like:
 ```python
