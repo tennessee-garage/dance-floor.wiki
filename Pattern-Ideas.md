@@ -1,12 +1,16 @@
 # Overview
 
-**TOC**
+Some ideas on how to develop the dance floor software.
+
+### Table of Contents
 * [Patterns](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#patterns)
   * [Animations](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#animations)
 * [Layers](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#layers)
   * [Weight Based](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#weight-based)
   * [Sound Based](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#sound-based)
 * [Controller](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas#controller)
+
+### Starting Point
 
 The dance floor code is a framework that separates sending and receiving data from the floor hardware from the code that generates the LED data.  The loop looks roughly like:
 ```python
@@ -35,9 +39,11 @@ Note that PiskelApp allows the user to change the framerate.  Currently the floo
 
 # Layers
 
+The event loop described in the overview calls a single [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) and sends the LED values it produces directly to the floor.  However, there might be other effects, independent of the processor, that would be interesting if applied to the pattern.
+
 ## Weight Based
 
-The event loop described in the overview calls a single [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) at a time to generate the floor LED values, and requires that processor to do something with the weight data.  Some processor authors might be interested in creating a cool pattern, but don't have any particular idea about how things should change when a person is stepping on a square.
+Some processor authors might be interested in creating a cool pattern, but don't have any particular idea about how things should change when a person is stepping on a square.
 
 Rather than have every processor writer implement some default weight handling, (or not implement anything at all) we could have an independent weight handling layer that ran after `generate_frame()` is called.  It would take the weight values and LED values and alter the LED values just generated dependent on the weights.  Some ideas:
 
