@@ -15,5 +15,5 @@ The squares are arranged in 8 rows of 8 and each square measures 15" by 15".  In
 
 # Development
 
-* [Contributing](https://github.com/garthwebb/dance-floor/wiki/Contributing)
-* [Floor Ideas](https://github.com/garthwebb/dance-floor/wiki/Floor-Ideas)
+* [Contributing](https://github.com/garthwebb/dance-floor/wiki/Contributing) - How to contribute to the project
+* [Pattern Ideas](https://github.com/garthwebb/dance-floor/wiki/Pattern-Ideas) - Ideas for improving the code that runs the floor lights.
