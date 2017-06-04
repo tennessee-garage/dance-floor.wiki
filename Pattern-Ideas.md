@@ -37,7 +37,7 @@ The online editor [PiskelApp](http://www.piskelapp.com) allows resizing the canv
 
 Note that PiskelApp allows the user to change the framerate.  Currently the floor framerate is fixed (maybe control of that could be an improvement?) and requiring 24 fps from causal hand animators might be too much.  The fps is saved as  part of the C file.  If its something less than 24 fps the processor could extend/duplicate frames to fill out 24 fps.  That means we'd probably ask folks to use some multiple of 24 like 12 or 8 fps
 
-Here's an example [Piskel Pacman](http://www.piskelapp.com/p/agxzfnBpc2tlbC1hcHByEwsSBlBpc2tlbBiAgMCIio2uCww/view) and its associated C file.
+Here's an example [Piskel Pacman](http://www.piskelapp.com/p/agxzfnBpc2tlbC1hcHByEwsSBlBpc2tlbBiAgMCIio2uCww/view) and its [associated C file](https://github.com/garthwebb/dance-floor/blob/master/floor/processor/animations/Pac%20Man.c).
 
 # Layers
 
