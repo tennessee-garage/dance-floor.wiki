@@ -19,6 +19,8 @@ The code behind `generate_frame` is one of many different pattern generators.  S
 There are a number of pixel editors online that allow 8 bit style sprite editing.  People good at design but maybe not at coding could help create floor patterns if we created an integration with one of these.
 
 The online editor [PiskelApp](http://www.piskelapp.com) allows resizing the canvas to 8x8 and can export to a C file where the data is represented as an array.  With this, almost anyone could create an animated sequence that could be turned into a floor pattern.  To do this we'd need:
+
 * Code that took the (easily parsed) C file and turned it into a Python data structure and saves it to a file
-* A [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) that reads these files and sequences through each frame as its called
+* A [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) that reads these files and sequences through each frame as its called.
+
 Note that PiskelApp allows the user to change the framerate.  Currently the floor framerate is fixed (maybe control of that could be an improvement?) and requiring 24 fps from causal hand animators might be too much.  The fps is saved as  part of the C file.  If its something less than 24 fps the processor could extend/duplicate frames to fill out 24 fps.  That means we'd probably ask folks to use some multiple of 24 like 12 or 8 fps
