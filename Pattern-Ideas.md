@@ -24,3 +24,15 @@ The online editor [PiskelApp](http://www.piskelapp.com) allows resizing the canv
 * A [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) that reads these files and sequences through each frame as its called.
 
 Note that PiskelApp allows the user to change the framerate.  Currently the floor framerate is fixed (maybe control of that could be an improvement?) and requiring 24 fps from causal hand animators might be too much.  The fps is saved as  part of the C file.  If its something less than 24 fps the processor could extend/duplicate frames to fill out 24 fps.  That means we'd probably ask folks to use some multiple of 24 like 12 or 8 fps
+
+# Layers
+
+The event loop described in the overview calls a single [processor](https://github.com/garthwebb/dance-floor/tree/master/floor/processor) at a time to generate the floor LED values, and requires that processor to do something with the weight data.  Some processor authors might be interested in creating a cool pattern, but don't have any particular idea about how things should change when a person is stepping on a square.
+
+Rather than have every processor writer implement some default weight handling, (or not implement anything at all) we could have an independent weight handling layer that ran after `generate_frame()` is called.  It would take the weight values and LED values and alter the LED values just generated dependent on the weights.  Some ideas:
+
+* Increase the intensity of whatever color is on the square that someone is standing on (R, G & B all increased)
+* Increase one of R G or B by a percentage
+* Create a ripple effect centered on the square just stepped on.
+
+Any effect should try to work to alter an existing squares LED values rather than replace them.
